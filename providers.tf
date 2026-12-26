@@ -14,4 +14,3 @@ provider "azurerm" {
 
 
 
-git remote add origin https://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@github.com/Ibrahim-8805/terraform-azure-projectA.git
