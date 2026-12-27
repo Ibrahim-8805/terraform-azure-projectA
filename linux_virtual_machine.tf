@@ -31,9 +31,9 @@ resource "azurerm_linux_virtual_machine" "vm-linux-dev-southafricanorth" {
   }
 
   source_image_reference {
-    publisher = "Canonical"
-    offer     = "ubuntu-24_04-lts"
-    sku       = "server"
-    version   = "latest"
+    publisher = var.source_image_reference["publisher"]
+    offer     = var.source_image_reference["offer"]
+    sku       = var.source_image_reference["sku"]
+    version   = var.source_image_reference["version"]
   }
 }
