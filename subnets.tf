@@ -4,3 +4,11 @@ resource "azurerm_subnet" "vm-subnet" {
   virtual_network_name = azurerm_virtual_network.vnet-projectA-dev-southafricanorth.name
   address_prefixes     = [var.address_prefixes[0]]
 }
+
+resource "azurerm_subnet" "bastion" {
+  name                 = "AzureBastionSubnet"
+  resource_group_name  =  var.resource_group_name
+  virtual_network_name = azurerm_virtual_network.vnet-projectA-dev-southafricanorth.name
+  address_prefixes     = [var.address_prefixes[1]]
+}
+
