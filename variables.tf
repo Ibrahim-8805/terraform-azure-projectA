@@ -16,34 +16,43 @@ variable "virtual_network_name" {
 }
 
 variable "linux_vm_subnet_name" {
-  type    = string
-  default = "vm-subnet"
+  description = "The name of the subnet for the Linux VM"
+  type        = string
+  default     = "vm-subnet"
 }
 
 variable "address_prefixes" {
-  type    = list(string)
-  default = ["10.0.0.0/24", "10.0.1.0/24"]
+  description = "The address prefixes for the subnets"
+  type        = list(string)
+  default     = ["10.0.0.0/24", "10.0.1.0/24"]
 }
 variable "address_space" {
-  type    = list(string)
-  default = ["10.0.0.0/16"]
+  description = "The address space for the virtual network"
+  type        = list(string)
+  default     = ["10.0.0.0/16"]
 }
 variable "linux_vm_nic_name" {
-  type    = string
-  default = "vm-linux-nic-dev-southafricanorth"
-  }
-
-variable "linux_vm_name" {
-    type    = string
-    default = "vm-linux-dev-southafricanorth"
+  description = "The name of the network interface for the Linux VM"
+  type        = string
+  default     = "vm-linux-nic-dev-southafricanorth"
 }
 
-variable "source_image_reference" {
-  type = map(string)
+variable "vm_config" {
+  type = object({
+    name                   = string
+    size                   = string
+    admin_username         = string
+    source_image_reference = map(string)
+  })
   default = {
-    publisher = "Canonical"
-    offer     = "ubuntu-24_04-lts"
-    sku       = "server"
-    version   = "latest"
+    name           = "vm-linux-dev-southafricanorth"
+    size           = "Standard_B2ms"
+    admin_username = "adminuser"
+    source_image_reference = {
+      publisher = "Canonical"
+      offer     = "ubuntu-24_04-lts"
+      sku       = "server"
+      version   = "latest"
+    }
   }
 }

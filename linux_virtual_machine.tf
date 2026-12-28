@@ -11,11 +11,11 @@ resource "azurerm_network_interface" "vm-linux-nic-dev-southafricanorth" {
 }
 
 resource "azurerm_linux_virtual_machine" "vm-linux-dev-southafricanorth" {
-  name                = var.linux_vm_name
+  name                = var.vm_config.name
   resource_group_name = azurerm_resource_group.rg-projectA-dev-southafricanorth.name
   location            = azurerm_resource_group.rg-projectA-dev-southafricanorth.location
-  size                = "Standard_B2ms"
-  admin_username      = "adminuser"
+  size                = var.vm_config.size
+  admin_username      = var.vm_config.admin_username
   network_interface_ids = [
     azurerm_network_interface.vm-linux-nic-dev-southafricanorth.id,
   ]
@@ -31,9 +31,9 @@ resource "azurerm_linux_virtual_machine" "vm-linux-dev-southafricanorth" {
   }
 
   source_image_reference {
-    publisher = var.source_image_reference["publisher"]
-    offer     = var.source_image_reference["offer"]
-    sku       = var.source_image_reference["sku"]
-    version   = var.source_image_reference["version"]
+    publisher = var.vm_config.source_image_reference["publisher"]
+    offer     = var.vm_config.source_image_reference["offer"]
+    sku       = var.vm_config.source_image_reference["sku"]
+    version   = var.vm_config.source_image_reference["version"]
   }
 }
