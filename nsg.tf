@@ -1,7 +1,7 @@
 resource "azurerm_network_security_group" "nsg" {
   name                = "linuxvmnsg-projectA-dev-southafricanorth"
-  location            = azurerm_resource_group.rg-projectA-dev-southafricanorth.location
-  resource_group_name = azurerm_resource_group.rg-projectA-dev-southafricanorth.name
+  location            = module.resource_group.resource_group_location
+  resource_group_name = module.resource_group.resource_group_name
 
   dynamic "security_rule" {
     for_each = var.nsg_rules

@@ -9,6 +9,12 @@ variable "location" {
   default = "South Africa North"
 }
 
+variable "project_name" {
+  description = "The name of the project"
+  type        = string
+  default     = "projectA"
+}
+
 variable "virtual_network_name" {
   description = "The name of vNet"
   type        = string

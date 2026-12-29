@@ -1,7 +1,7 @@
 resource "azurerm_network_interface" "vm-linux-nic-dev-southafricanorth" {
   name                = var.linux_vm_nic_name
-  location            = azurerm_resource_group.rg-projectA-dev-southafricanorth.location
-  resource_group_name = azurerm_resource_group.rg-projectA-dev-southafricanorth.name
+  location            =  module.resource_group.resource_group_location
+  resource_group_name = module.resource_group.resource_group_name
 
   ip_configuration {
     name                          = "internal"
@@ -12,8 +12,8 @@ resource "azurerm_network_interface" "vm-linux-nic-dev-southafricanorth" {
 
 resource "azurerm_linux_virtual_machine" "vm-linux-dev-southafricanorth" {
   name                = var.vm_config.name
-  resource_group_name = azurerm_resource_group.rg-projectA-dev-southafricanorth.name
-  location            = azurerm_resource_group.rg-projectA-dev-southafricanorth.location
+  resource_group_name = module.resource_group.resource_group_name
+  location            = module.resource_group.resource_group_location
   size                = var.vm_config.size
   admin_username      = var.vm_config.admin_username
   network_interface_ids = [
