@@ -6,3 +6,4 @@ resource "azurerm_public_ip" "bastion_ip" {
   sku                 = "Standard"
 }
 
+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
