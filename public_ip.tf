@@ -6,4 +6,5 @@ resource "azurerm_public_ip" "bastion_ip" {
   sku                 = "Standard"
 }
 
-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
+https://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@github.com/Ibrahim-8805/terraform-azure-projectA
+.git
