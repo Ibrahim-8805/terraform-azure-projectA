@@ -26,6 +26,11 @@ variable "linux_vm_subnet_name" {
   type        = string
   default     = "vm-subnet"
 }
+variable "data_collection_rule_name" {
+  description = "The name of the data collection rule"
+  type        = string
+  default     = "dcr-projectA-dev-southafricanorth"
+}
 
 variable "storage_account_name" {
   description = "The name of the storage account"
@@ -61,6 +66,17 @@ variable "linux_vm_nic_name" {
   default     = "vm-linux-nic-dev-southafricanorth"
 }
 
+variable "bastion_name" {
+  description = "The name of the network interface for the Bastion host"
+  type        = string
+  default     = "bastion-nic-dev-southafricanorth"
+}
+
+variable "bastion_ip_name" {
+  description = "The name of the network interface for the Bastion host"
+  type        = string
+  default     = "bastionip-projectA-dev-southafricanorth"
+}
 variable "vm_config" {
   type = object({
     name                   = string

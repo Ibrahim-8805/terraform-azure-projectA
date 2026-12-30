@@ -1,5 +1,5 @@
 resource "azurerm_bastion_host" "bastion" {
-  name                = "bastionip-projectA-dev-southafricanorth"
+  name                = var.bastion_name
   location            =  module.resource_group.resource_group_location
   resource_group_name = module.resource_group.resource_group_name
 
@@ -10,3 +10,6 @@ resource "azurerm_bastion_host" "bastion" {
     public_ip_address_id = azurerm_public_ip.bastion_ip.id
   }
 }
+
+
+
