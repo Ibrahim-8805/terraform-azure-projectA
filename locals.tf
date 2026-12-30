@@ -1,6 +1,6 @@
 locals {
   common_tags = {
-    project     = "projectA"
-    owner = "Stewardship"
+    project = "projectA"
+    owner   = "Stewardship"
   }
 }

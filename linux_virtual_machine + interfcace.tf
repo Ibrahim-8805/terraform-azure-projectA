@@ -1,6 +1,6 @@
 resource "azurerm_network_interface" "vm-linux-nic-dev-southafricanorth" {
   name                = var.linux_vm_nic_name
-  location            =  module.resource_group.resource_group_location
+  location            = module.resource_group.resource_group_location
   resource_group_name = module.resource_group.resource_group_name
 
   ip_configuration {

@@ -1,6 +1,6 @@
 resource "azurerm_managed_disk" "data-disk-1" {
   name                 = "data-disk-1"
-  location             =  module.resource_group.resource_group_location
+  location             = module.resource_group.resource_group_location
   resource_group_name  = module.resource_group.resource_group_name
   storage_account_type = "Standard_LRS"
   create_option        = "Empty"
@@ -8,7 +8,7 @@ resource "azurerm_managed_disk" "data-disk-1" {
 }
 resource "azurerm_managed_disk" "data-disk-2" {
   name                 = "data-disk-2"
-  location             =  module.resource_group.resource_group_location
+  location             = module.resource_group.resource_group_location
   resource_group_name  = module.resource_group.resource_group_name
   storage_account_type = "Standard_LRS"
   create_option        = "Empty"
